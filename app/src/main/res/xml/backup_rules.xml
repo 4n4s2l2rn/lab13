@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <!-- Exclure les fichiers de cache OSM du backup -->
+    <exclude domain="cache" path="osmdroid" />
+</full-backup-content>

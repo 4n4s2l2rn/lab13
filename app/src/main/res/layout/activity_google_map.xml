@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Écran de la carte : contient la MapView osmdroid et les boutons d'action.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- ===== CARTE OPENSTREETMAP ===== -->
+    <!--
+        org.osmdroid.views.MapView est le composant principal qui affiche les tuiles OSM.
+        Il gère automatiquement le téléchargement et le cache des tuiles.
+    -->
+    <org.osmdroid.views.MapView
+        android:id="@+id/mapView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clickable="true"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- ===== PANNEAU FLOTTANT DU BAS ===== -->
+    <LinearLayout
+        android:id="@+id/bottomPanel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="12dp"
+        android:background="#DDFFFFFF"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Coordonnées actuelles sur la carte -->
+        <TextView
+            android:id="@+id/tvMapCoords"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="📍 Position : —"
+            android:textSize="13sp"
+            android:textColor="#333333"
+            android:gravity="center"
+            android:layout_marginBottom="8dp" />
+
+        <!-- Ligne de boutons -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:weightSum="2">
+
+            <!-- Enregistrer la position -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSaveLocation"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="4dp"
+                android:text="💾 Enregistrer"
+                android:textSize="13sp"
+                app:backgroundTint="#6200EE"
+                app:cornerRadius="10dp" />
+
+            <!-- Charger les positions sauvegardées -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnLoadLocations"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:layout_marginStart="4dp"
+                android:text="📋 Charger"
+                android:textSize="13sp"
+                app:backgroundTint="#03DAC5"
+                app:cornerRadius="10dp" />
+        </LinearLayout>
+
+        <!-- Statut de la requête réseau -->
+        <TextView
+            android:id="@+id/tvNetworkStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:textSize="12sp"
+            android:textColor="#555555"
+            android:gravity="center"
+            android:layout_marginTop="4dp" />
+    </LinearLayout>
+
+    <!-- ===== BOUTON CENTRER SUR MA POSITION ===== -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabMyLocation"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        android:src="@android:drawable/ic_menu_mylocation"
+        android:contentDescription="Ma position"
+        app:backgroundTint="#6200EE"
+        app:tint="@color/white"
+        app:layout_constraintBottom_toTopOf="@id/bottomPanel"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- ===== INDICATEUR DE CHARGEMENT ===== -->
+    <ProgressBar
+        android:id="@+id/mapProgressBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/bottomPanel"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

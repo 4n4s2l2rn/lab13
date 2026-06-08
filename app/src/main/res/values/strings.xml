@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">MapApplication</string>
+    <string name="btn_open_map">Ouvrir la Carte</string>
+    <string name="btn_save_location">Enregistrer ma position</string>
+    <string name="btn_load_locations">Charger les positions</string>
+    <string name="tv_device_id">ID Appareil : </string>
+    <string name="tv_coords">Coordonnées : —</string>
+    <string name="tv_status">Statut : En attente…</string>
+    <string name="permission_required">Permission de localisation requise</string>
+    <string name="location_saved">Position enregistrée avec succès !</string>
+    <string name="location_error">Erreur lors de l\'enregistrement</string>
+    <string name="map_title">Carte OpenStreetMap</string>
+</resources>

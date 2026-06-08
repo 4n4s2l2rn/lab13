@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!--
+        Autorise le trafic HTTP (non chiffré) uniquement vers le serveur local de développement.
+        10.0.2.2 = adresse spéciale de l'émulateur Android qui pointe vers localhost (127.0.0.1)
+        de la machine hôte.
+        ATTENTION : Pour la production, supprimer cette config et utiliser HTTPS uniquement.
+    -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">10.0.2.2</domain>
+        <!-- Décommenter si test sur appareil physique avec IP locale -->
+        <!-- <domain includeSubdomains="true">192.168.1.X</domain> -->
+    </domain-config>
+</network-security-config>
